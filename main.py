@@ -2,19 +2,27 @@ import os
 import time
 
 from dotenv import load_dotenv
+from langchain_core.prompts import PromptTemplate
 from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_groq import ChatGroq
 
 load_dotenv()
 
-model = ChatGoogleGenerativeAI(
+llm = ChatGoogleGenerativeAI(
     model="gemini-3.5-flash-lite",
-    temperature=0.7,
+    temperature=0,
     max_retries=3
 )
 
+# llm = ChatGroq(
+#     model="openai/gpt-oss-120b",
+#     temperature=0,
+#     max_retries=3
+# )
+
 def main():
     try:
-        response = model.invoke(
+        response = llm.invoke(
             "Explain LangChain in simple words."
         )
         print(response.content)
